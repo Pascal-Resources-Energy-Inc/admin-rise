@@ -82,7 +82,9 @@ class TransactionController extends Controller
 
                 $row[] = $transaction->id;
                 $row[] = date('M d, Y', strtotime($transaction->date));
-                $row[] = number_format($transaction->qty, 2);
+                // Match the Dealer Points display: preserve the stored value
+                // without a forced decimal suffix or thousands separator.
+                $row[] = $transaction->qty;
                 $row[] = number_format($transaction->qty * $transaction->price, 2);
                 $row[] = e($transaction->dealer_name ?? '');
                 $row[] = e($transaction->customer_name ?? '');

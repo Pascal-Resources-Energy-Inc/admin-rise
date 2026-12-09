@@ -53,7 +53,8 @@ class TransactionsExport extends DefaultValueBinder implements FromQuery, WithHe
         return [
             $transaction->id,
             $date,
-            number_format($transaction->qty, 2),
+            // Keep Quantity consistent with Dealer Points in the table/export.
+            $transaction->qty,
             number_format($transaction->qty * $transaction->price, 2),
             optional($transaction->dealer)->name ?? '',
             optional($transaction->customer)->name ?? '',

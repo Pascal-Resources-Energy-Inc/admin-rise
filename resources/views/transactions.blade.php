@@ -39,15 +39,15 @@
     }
 
 .dataTables_length {
-  float: left;
-  margin-top: 15px;
-  margin-bottom: 5px;
+    float: left;
+    margin-top: 15px;
+    margin-bottom: 5px;
 }
 
 .dataTables_filter {
-  float: right;
-  margin-top: 15px;
-  margin-bottom: 5px;
+    float: right;
+    margin-top: 15px;
+    margin-bottom: 5px;
 }
 
 .dataTables_wrapper .dataTables_paginate .paginate_button:focus {
@@ -251,69 +251,69 @@ table.dataTable {
         <div class="col-12">
             <div class="card w-100">  
                 <div class="card-body">
-                  <div class="transaction-panel-header">
-                      <div>
-                          <h5 class="transaction-panel-title">Transactions</h5>
-                          <p class="transaction-panel-subtitle">Search, sort, export, and manage transaction records.</p>
-                      </div>
-                      <div class="transaction-actions">
-                      @if(auth()->user()->role == "Admin")
-                          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTransactionModalAdmin">
-                              <i class="bi bi-plus-lg"></i> Search Name
-                          </button>
-                          <button type="button" class="btn btn-danger btn-sm" id="deleteSelectedBtn" title="Delete Selected" style="display: none; height: 38px;">
-                              <i class="bi bi-trash"></i> Delete All
-                          </button>
-                      @else
-                          <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#qrScannerModal">
-                              Scan QR
-                          </button>
-                          <button type="button" class="btn btn-primary search-name-responsive" data-bs-toggle="modal" data-bs-target="#addTransactionModal">
-                              <i class="bi bi-plus-lg"></i> Search Name
-                          </button>
-                      @endif
-                      <a id="exportExcelButton" class="btn btn-success export-btn-custom" href="{{ route('transactions.export') }}">
-                          <i class="bi bi-file-earmark-excel"></i> Export Excel
-                      </a>
-                      </div>
-                  </div>
+                    <div class="transaction-panel-header">
+                        <div>
+                            <h5 class="transaction-panel-title">Transactions</h5>
+                            <p class="transaction-panel-subtitle">Search, sort, export, and manage transaction records.</p>
+                        </div>
+                        <div class="transaction-actions">
+                            @if(auth()->user()->role == "Admin")
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTransactionModalAdmin">
+                                <i class="bi bi-plus-lg"></i> Search Name
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm" id="deleteSelectedBtn" title="Delete Selected" style="display: none; height: 38px;">
+                                <i class="bi bi-trash"></i> Delete All
+                            </button>
+                            @else
+                                <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#qrScannerModal">
+                                    Scan QR
+                                </button>
+                                <button type="button" class="btn btn-primary search-name-responsive" data-bs-toggle="modal" data-bs-target="#addTransactionModal">
+                                    <i class="bi bi-plus-lg"></i> Search Name
+                                </button>
+                            @endif
+                            <a id="exportExcelButton" class="btn btn-success export-btn-custom" href="{{ route('transactions.export') }}">
+                                <i class="bi bi-file-earmark-excel"></i> Export Excel
+                            </a>
+                        </div>
+                    </div>
 
-                  <div class="transaction-filters" id="transactionFilters">
-                      <div><label for="filterDateFrom">From date</label><input class="form-control form-control-sm" id="filterDateFrom" type="date"></div>
-                      <div><label for="filterDateTo">To date</label><input class="form-control form-control-sm" id="filterDateTo" type="date"></div>
-                      <div><label for="filterDealer">Dealer</label><select class="form-select form-select-sm" id="filterDealer"><option value="">All dealers</option>@foreach($dealers as $dealer)<option value="{{ $dealer->user_id }}">{{ $dealer->store_name ?: $dealer->name }}</option>@endforeach</select></div>
-                      <div><label for="filterCustomer">Customer</label><select class="form-select form-select-sm" id="filterCustomer"><option value="">All customers</option>@foreach($customers as $customer)<option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach</select></div>
-                      <div><label for="filterItem">Item</label><select class="form-select form-select-sm" id="filterItem"><option value="">All items</option>@foreach($items as $item)<option value="{{ $item->item }}">{{ $item->item }}</option>@endforeach</select></div>
-                      <button class="btn btn-primary btn-sm" id="applyTransactionFilters" type="button"><i class="bi bi-funnel"></i> Filter</button>
-                      <button class="btn btn-outline-secondary btn-sm" id="resetTransactionFilters" type="button">Reset</button>
-                  </div>
+                    <div class="transaction-filters" id="transactionFilters">
+                        <div><label for="filterDateFrom">From date</label><input class="form-control form-control-sm" id="filterDateFrom" type="date"></div>
+                        <div><label for="filterDateTo">To date</label><input class="form-control form-control-sm" id="filterDateTo" type="date"></div>
+                        <div><label for="filterDealer">Dealer</label><select class="form-select form-select-sm" id="filterDealer"><option value="">All dealers</option>@foreach($dealers as $dealer)<option value="{{ $dealer->user_id }}">{{ $dealer->store_name ?: $dealer->name }}</option>@endforeach</select></div>
+                        <div><label for="filterCustomer">Customer</label><select class="form-select form-select-sm" id="filterCustomer"><option value="">All customers</option>@foreach($customers as $customer)<option value="{{ $customer->id }}">{{ $customer->name }}</option>@endforeach</select></div>
+                        <div><label for="filterItem">Item</label><select class="form-select form-select-sm" id="filterItem"><option value="">All items</option>@foreach($items as $item)<option value="{{ $item->item }}">{{ $item->item }}</option>@endforeach</select></div>
+                        <button class="btn btn-primary btn-sm" id="applyTransactionFilters" type="button"><i class="bi bi-funnel"></i> Filter</button>
+                        <button class="btn btn-outline-secondary btn-sm" id="resetTransactionFilters" type="button">Reset</button>
+                    </div>
 
-                  <div class="table-responsive">
-                      <table class="table table-bordered table-striped transaction-table" id="example" style="width:100%">
-                          <thead>
-                              <tr>
-                                  @if(auth()->user()->role == "Admin" && auth()->user()->can_delete === "on")
-                                      <th scope="col" style="width: 50px; text-align: center;">
-                                          <div class="d-flex align-items-center justify-content-center">
-                                              <input type="checkbox" id="selectAll" title="Select All" style="cursor: pointer;">
-                                          </div>
-                                      </th>
-                                  @endif
-                                  <th scope="col">ID</th>
-                                  <th scope="col">Date</th>
-                                  <th scope="col">Quantity</th>
-                                  <th scope="col">Amount</th>
-                                  <th scope="col">Dealer</th>
-                                  <th scope="col">Customer</th>
-                                  <th scope="col">Dealer Points</th>
-                                  <th scope="col">Customer Points</th>
-                                  <th scope="col">Item</th>
-                                  @if(auth()->user()->role == "Admin" && auth()->user()->can_delete === "on")
-                                      <th scope="col" style="width: 80px; text-align: center;">Actions</th>
-                                  @endif
-                              </tr>
-                          </thead>
-                          <tbody id="transactionBody"></tbody>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped transaction-table" id="example" style="width:100%">
+                            <thead>
+                                <tr>
+                                    @if(auth()->user()->role == "Admin" && auth()->user()->can_delete === "on")
+                                        <th scope="col" style="width: 50px; text-align: center;">
+                                            <div class="d-flex align-items-center justify-content-center">
+                                                <input type="checkbox" id="selectAll" title="Select All" style="cursor: pointer;">
+                                            </div>
+                                        </th>
+                                    @endif
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Dealer</th>
+                                    <th scope="col">Customer</th>
+                                    <th scope="col">Dealer Points</th>
+                                    <th scope="col">Customer Points</th>
+                                    <th scope="col">Item</th>
+                                    @if(auth()->user()->role == "Admin" && auth()->user()->can_delete === "on")
+                                        <th scope="col" style="width: 80px; text-align: center;">Actions</th>
+                                    @endif
+                                </tr>
+                            </thead>
+                            <tbody id="transactionBody"></tbody>
                       </table>
                   </div>
                 </div>
