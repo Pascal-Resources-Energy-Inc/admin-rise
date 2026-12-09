@@ -131,12 +131,15 @@ class TransactionController extends Controller
     {
         $filters = is_array($filters) ? $filters : [];
 
-        if (!empty($filters['date_from'])) {
-            $query->where('transaction_details.date', '>=', $filters['date_from']);
+        $dateFrom = $filters['date_from'] ?? null;
+        $dateTo = $filters['date_to'] ?? null;
+
+        if ($this->isValidTransactionDate($dateFrom)) {
+            $query->whereDate('transaction_details.date', '>=', $dateFrom);
         }
 
-        if (!empty($filters['date_to'])) {
-            $query->where('transaction_details.date', '<=', $filters['date_to']);
+        if ($this->isValidTransactionDate($dateTo)) {
+            $query->whereDate('transaction_details.date', '<=', $dateTo);
         }
 
         if (!empty($filters['dealer_id']) && ctype_digit((string) $filters['dealer_id'])) {
@@ -150,6 +153,18 @@ class TransactionController extends Controller
         if (!empty($filters['item'])) {
             $query->where('transaction_details.item', $filters['item']);
         }
+    }
+
+    /** Accept only HTML date-input values before using them in the query. */
+    private function isValidTransactionDate($date)
+    {
+        if (!is_string($date)) {
+            return false;
+        }
+
+        $parsedDate = \DateTime::createFromFormat('!Y-m-d', $date);
+
+        return $parsedDate && $parsedDate->format('Y-m-d') === $date;
     }
 
     private function applyTransactionSearch($query, $search)
