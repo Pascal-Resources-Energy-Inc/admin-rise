@@ -222,7 +222,7 @@ class HomeController extends Controller
             ->orderBy('month_key')
             ->get()
             ->keyBy('month_key');
-        dd($rows);
+            
         $months = collect();
         for ($month = $start->copy(); $month->lte($end); $month->addMonth()) {
             $key = $month->format('Y-m');
