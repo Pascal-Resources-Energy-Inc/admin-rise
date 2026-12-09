@@ -442,13 +442,24 @@ table.dataTable {
 
     table.on('draw', updateUI);
 
+    function updateExportUrl() {
+        const url = '{{ route('transactions.export') }}';
+        const searchInput = $('#example_filter input[type="search"]').val();
+        const search = typeof searchInput === 'string' ? searchInput : table.search();
+        const params = $.param($.extend({ search: search }, currentFilters()));
+
+        $('#exportExcelButton').attr('href', params ? url + '?' + params : url);
+    }
+
     $('#applyTransactionFilters').on('click', function () {
+        updateExportUrl();
         table.ajax.reload(null, true);
     });
 
     $('#resetTransactionFilters').on('click', function () {
         $('#transactionFilters').find('input, select').val('');
         table.search('');
+        updateExportUrl();
         table.ajax.reload(null, true);
     });
 
@@ -459,16 +470,16 @@ table.dataTable {
         }
     });
 
-    $('#exportExcelButton').on('click', function (event) {
-        event.preventDefault();
+    $('#transactionFilters').on('change', 'input, select', updateExportUrl);
 
-        const url = '{{ route('transactions.export') }}';
-        const params = $.param($.extend({ search: table.search() }, currentFilters()));
+    table.on('search.dt', updateExportUrl);
 
-        // Navigate directly so the export always receives the currently
-        // selected From/To dates, dealer, customer, item, and table search.
-        window.location.assign(params ? url + '?' + params : url);
+    $('#exportExcelButton').on('click', function () {
+        // Update once more so a date typed just before clicking is included.
+        updateExportUrl();
     });
+
+    updateExportUrl();
 
     $(document).on('change', '.checkbox-item', function() {
         updateUI();
