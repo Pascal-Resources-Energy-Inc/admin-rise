@@ -47,7 +47,7 @@ class TransactionController extends Controller
             );
 
         $recordsTotal = (clone $query)->count();
-        $this->applyTransactionFilters($query, $request->input('filters', []));
+        $this->applyTransactionFilters($query, $this->requestTransactionFilters($request));
         $this->applyTransactionSearch($query, trim($request->input('search.value', '')));
 
         $recordsFiltered = (clone $query)->count();
@@ -106,7 +106,7 @@ class TransactionController extends Controller
             ->leftJoin('clients as transaction_customers', 'transaction_details.client_id', '=', 'transaction_customers.id')
             ->select('transaction_details.*')
             ->with(['dealer', 'customer']);
-        $this->applyTransactionFilters($query, $request->input('filters', []));
+        $this->applyTransactionFilters($query, $this->requestTransactionFilters($request));
         $this->applyTransactionSearch($query, trim($request->input('search', '')));
 
         return Excel::download(
@@ -124,6 +124,24 @@ class TransactionController extends Controller
         }
 
         return $query;
+    }
+
+    /**
+     * DataTables sends filters as filters[field], while the export download
+     * uses normal query-string fields. Normalize both request shapes here.
+     */
+    private function requestTransactionFilters(Request $request)
+    {
+        $filters = $request->input('filters', []);
+        $filters = is_array($filters) ? $filters : [];
+
+        foreach (['date_from', 'date_to', 'dealer_id', 'customer_id', 'item'] as $field) {
+            if ($request->has($field)) {
+                $filters[$field] = $request->input($field);
+            }
+        }
+
+        return $filters;
     }
 
     /** Apply the same filters to the DataTable and its Excel export. */

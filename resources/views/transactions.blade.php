@@ -459,11 +459,15 @@ table.dataTable {
         }
     });
 
-    $('#exportExcelButton').on('click', function () {
-        const search = table.search();
+    $('#exportExcelButton').on('click', function (event) {
+        event.preventDefault();
+
         const url = '{{ route('transactions.export') }}';
-        const params = $.param({ search: search, filters: currentFilters() });
-        $(this).attr('href', params ? url + '?' + params : url);
+        const params = $.param($.extend({ search: table.search() }, currentFilters()));
+
+        // Navigate directly so the export always receives the currently
+        // selected From/To dates, dealer, customer, item, and table search.
+        window.location.assign(params ? url + '?' + params : url);
     });
 
     $(document).on('change', '.checkbox-item', function() {
